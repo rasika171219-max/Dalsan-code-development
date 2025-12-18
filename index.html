@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dalsan code development</title>
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+body {
+font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+background: #0a0a0a;
+min-height: 100vh;
+overflow-x: hidden;
+color: #ffffff;
+}
+/* Animated gradient background */
+.gradient-bg {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: radial-gradient(circle at 20% 50%, rgba(120, 119, 198,
+0.15) 0%, transparent 50%),
+radial-gradient(circle at 80% 80%, rgba(74, 144, 226,
+0.15) 0%, transparent 50%),
+radial-gradient(circle at 40% 20%, rgba(139, 92, 246,
+0.1) 0%, transparent 50%);
+z-index: 0;
+animation: gradientShift 15s ease infinite;
+}
+@keyframes gradientShift {
+0%, 100% { opacity: 1; }
+50% { opacity: 0.8; }
+}
+/* Grid overlay */
+.grid-overlay {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background-image:
+linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent
+1px),
+linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px,
+transparent 1px);
+background-size: 50px 50px;
+z-index: 1;
+pointer-events: none;
+}
+/* Floating orbs */
+.orb {
+position: fixed;
+border-radius: 50%;
+filter: blur(60px);
+opacity: 0.3;
+animation: float 20s infinite ease-in-out;
+z-index: 2;
+pointer-events: none;
+}
+.orb1 {
+width: 300px;
+height: 300px;
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+top: 10%;
+left: 10%;
+}
+.orb2 {
+width: 250px;
+height: 250px;
+background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+bottom: 20%;
+right: 15%;
+animation-delay: -5s;
+}
+.orb3 {
+width: 200px;
+height: 200px;
+background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+top: 60%;
+left: 50%;
+animation-delay: -10s;
+}
+@keyframes float {
+0%, 100% { transform: translate(0, 0); }
+25% { transform: translate(30px, -30px); }
+50% { transform: translate(-20px, 20px); }
+75% { transform: translate(20px, 30px); }
+}
+/* Header */
+header {
+position: relative;
+z-index: 100;
+padding: 1.5rem 3rem;
+display: flex;
+justify-content: space-between;
+align-items: center;
+background: rgba(15, 15, 15, 0.7);
+backdrop-filter: blur(20px);
+border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.logo-container {
+display: flex;
+align-items: center;
+gap: 1rem;
+}
+.logo {
+width: 50px;
+height: 50px;
+border-radius: 12px;
+background: linear-gradient(135deg, #667eea, #764ba2);
+display: flex;
+align-items: center;
+justify-content: center;
+color: white;
+font-weight: 700;
+font-size: 20px;
+box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.logo:hover {
+transform: translateY(-2px) scale(1.05);
+box-shadow: 0 8px 30px rgba(102, 126, 234, 0.5);
+}
+.site-title {
+color: #ffffff;
+font-size: 1.5rem;
+font-weight: 700;
+letter-spacing: -0.5px;
+}
+/* Main Content */
+main {
+position: relative;
+z-index: 10;
+max-width: 1400px;
+margin: 0 auto;
+padding: 4rem 3rem;
+}
+.hero {
+text-align: center;
+margin-bottom: 5rem;
+animation: fadeIn 1s;
+}
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(30px); }
+to { opacity: 1; transform: translateY(0); }
+}
+.hero h1 {
+font-size: 4.5rem;
+margin-bottom: 1.5rem;
+background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 100%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+font-weight: 800;
+letter-spacing: -2px;
+line-height: 1.1;
+}
+.hero p {
+font-size: 1.4rem;
+color: #94a3b8;
+font-weight: 400;
+}
+.hero .cta-buttons {
+margin-top: 2rem;
+display: flex;
+gap: 1.5rem;
+justify-content: center;
+flex-wrap: wrap;
+}
+.hero .btn-primary {
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+color: white;
+padding: 16px 40px;
+border-radius: 12px;
+font-size: 1.1rem;
+font-weight: 600;
+border: none;
+cursor: pointer;
+transition: all 0.3s;
+box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+.hero .btn-primary:hover {
+transform: translateY(-2px);
+box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+}
+.hero .btn-secondary {
+background: rgba(255, 255, 255, 0.1);
+color: white;
+padding: 16px 40px;
+border-radius: 12px;
+font-size: 1.1rem;
+font-weight: 600;
+border: 1px solid rgba(255, 255, 255, 0.2);
+cursor: pointer;
+transition: all 0.3s;
+backdrop-filter: blur(10px);
+}
+.hero .btn-secondary:hover {
+background: rgba(255, 255, 255, 0.15);
+transform: translateY(-2px);
+}
+/* Services Section */
+.services-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 3rem;
+padding: 2rem 2.5rem;
+background: rgba(20, 20, 20, 0.6);
+backdrop-filter: blur(20px);
+border-radius: 20px;
+border: 1px solid rgba(255, 255, 255, 0.05);
+box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+.services-header h2 {
+font-size: 2.5rem;
+font-weight: 700;
+background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+letter-spacing: -1px;
+}
+.btn {
+padding: 14px 32px;
+font-size: 1rem;
+font-weight: 600;
+border: none;
+border-radius: 12px;
+cursor: pointer;
+transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+text-transform: uppercase;
+letter-spacing: 0.5px;
+position: relative;
+overflow: hidden;
+}
+.btn::before {
+content: '';
+position: absolute;
+top: 0;
+left: -100%;
+width: 100%;
+height: 100%;
+background: linear-gradient(90deg, transparent, rgba(255, 255,
+255, 0.2), transparent);
+transition: left 0.5s;
+}
+.btn:hover::before {
+left: 100%;
+}
+.btn-lift {
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+color: white;
+box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+.btn-lift:hover {
+transform: translateY(-2px);
+box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+}
+.btn-order {
+background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+color: white;
+box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+}
+.btn-order:hover {
+transform: translateY(-2px);
+box-shadow: 0 8px 25px rgba(79, 172, 254, 0.5);
+}
+/* Service Cards */
+.services-title {
+color: #ffffff;
+text-align: center;
+font-size: 3rem;
+margin-bottom: 3rem;
+font-weight: 700;
+letter-spacing: -1px;
+}
+.services-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+gap: 2rem;
+margin-bottom: 3rem;
+}
+.service-card {
+background: rgba(20, 20, 20, 0.6);
+backdrop-filter: blur(20px);
+padding: 3rem;
+border-radius: 24px;
+border: 1px solid rgba(255, 255, 255, 0.05);
+transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+position: relative;
+overflow: hidden;
+}
+.service-card::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+height: 3px;
+background: linear-gradient(90deg, #667eea, #764ba2, #4facfe);
+transform: translateX(-100%);
+transition: transform 0.5s;
+}
+.service-card:hover::before {
+transform: translateX(0);
+}
+.service-card:hover {
+transform: translateY(-8px);
+border-color: rgba(102, 126, 234, 0.3);
+box-shadow: 0 20px 60px rgba(102, 126, 234, 0.2);
+background: rgba(25, 25, 25, 0.8);
+}
+.service-card h3 {
+color: #ffffff;
+font-size: 2rem;
+margin-bottom: 1rem;
+font-weight: 700;
+letter-spacing: -0.5px;
+}
+.service-card p {
+color: #94a3b8;
+font-size: 1.1rem;
+line-height: 1.7;
+}
+/* ===== SELECT / DROPDOWN STYLING ===== */
+.form-group select {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(30, 30, 30, 0.8); /* Glass-like dark background */
+  color: #ffffff;
+  font-size: 1rem;
+  appearance: none; /* Remove default arrow for consistency */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2210%22%20height%3D%227%22%20viewBox%3D%220%200%2010%207%22%20xmlns%3D%22http://www.w3.org/2000/svg%22%3E%3Cpath%20d%3D%22M0%200l5%207%205-7H0z%22%20fill%3D%22%23ffffff%22/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 12px auto;
+}
+
+/* Hover / Focus */
+.form-group select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  background: rgba(35, 35, 35, 0.9);
+}
+
+/* Label for dropdown */
+.form-group label {
+  display: block;
+  margin-bottom: 0.7rem;
+  color: #e2e8f0;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Modal */
+.modal {
+display: none;
+position: fixed;
+z-index: 1000;
+left: 0;
+top: 0;
+width: 100%;
+height: 100%;
+background-color: rgba(0, 0, 0, 0.85);
+backdrop-filter: blur(10px);
+animation: fadeIn 0.3s;
+}
+.modal-content {
+background: rgba(15, 15, 15, 0.95);
+backdrop-filter: blur(30px);
+margin: 5% auto;
+padding: 3rem;
+border-radius: 24px;
+max-width: 500px;
+box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+border: 1px solid rgba(255, 255, 255, 0.1);
+}
+@keyframes slideUp {
+from { opacity: 0; transform: translateY(50px); }
+to { opacity: 1; transform: translateY(0); }
+}
+.close {
+color: #94a3b8;
+float: right;
+font-size: 32px;
+font-weight: 300;
+cursor: pointer;
+transition: all 0.3s;
+line-height: 1;
+}
+.close:hover {
+color: #ffffff;
+transform: rotate(90deg);
+}
+.modal-content h2 {
+color: #ffffff;
+margin-bottom: 2rem;
+font-size: 2.2rem;
+font-weight: 700;
+letter-spacing: -0.5px;
+}
+.form-group {
+margin-bottom: 1.5rem;
+}
+.form-group label {
+display: block;
+color: #e2e8f0;
+margin-bottom: 0.7rem;
+font-weight: 600;
+font-size: 0.95rem;
+text-transform: uppercase;
+letter-spacing: 0.5px;
+}
+.form-group input {
+width: 100%;
+padding: 14px 16px;
+border: 1px solid rgba(255, 255, 255, 0.1);
+border-radius: 12px;
+font-size: 1rem;
+background: rgba(30, 30, 30, 0.8);
+color: #ffffff;
+transition: all 0.3s;
+}
+.form-group input:focus {
+outline: none;
+border-color: #667eea;
+box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+background: rgba(35, 35, 35, 0.9);
+}
+.form-group input::placeholder {
+color: #64748b;
+}
+.btn-submit {
+width: 100%;
+padding: 16px;
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+color: white;
+font-size: 1.1rem;
+margin-top: 1rem;
+font-weight: 700;
+}
+.btn-submit:hover {
+transform: translateY(-2px);
+box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+}
+/* Success Popup */
+.success-popup {
+display: none;
+position: fixed;
+z-index: 2000;
+left: 50%;
+top: 50%;
+transform: translate(-50%, -50%);
+background: rgba(15, 15, 15, 0.95);
+backdrop-filter: blur(30px);
+padding: 3rem 4rem;
+border-radius: 24px;
+border: 1px solid rgba(102, 126, 234, 0.3);
+box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+text-align: center;
+animation: popIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes popIn {
+0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+.success-popup h3 {
+color: #ffffff;
+font-size: 2rem;
+margin-bottom: 0.5rem;
+font-weight: 700;
+}
+.success-popup p {
+color: #94a3b8;
+font-size: 1.1rem;
+}
+.checkmark {
+font-size: 5rem;
+background: linear-gradient(135deg, #667eea, #764ba2);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+margin-bottom: 1rem;
+animation: checkmark 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes checkmark {
+0% { transform: scale(0) rotate(-45deg); opacity: 0; }
+50% { transform: scale(1.2) rotate(10deg); }
+100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+/* Responsive */
+@media (max-width: 768px) {
+.hero h1 {
+font-size: 3rem;
+}
+.hero p {
+font-size: 1.1rem;
+}
+.services-grid {
+grid-template-columns: 1fr;
+}
+header {
+padding: 1rem 1.5rem;
+}
+main {
+padding: 2rem 1.5rem;
+}
+.site-title {
+font-size: 1.2rem;
+}
+.services-title {
+font-size: 2rem;
+}
+.hero .cta-buttons {
+flex-direction: column;
+}
+.hero .btn-primary,
+.hero .btn-secondary {
+width: 100%;
+}
+}
+</style>
+</head>
+<body>
+<!-- Gradient Background -->
+<div class="gradient-bg"></div>
+<div class="grid-overlay"></div>
+<!-- Floating Orbs -->
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+<!-- Header -->
+<header>
+<div class="logo-container">
+<div class="logo">ID</div>
+<h1 class="site-title">Dalsan code development</h1>
+</div>
+</header>
+<!-- Main Content -->
+<main>
+<section class="hero">
+<h1>Professional Web Solutions</h1>
+<p>Transforming Ideas into Digital Reality</p>
+<div class="cta-buttons">
+<button class="btn-primary"
+onclick="document.getElementById('servicesSection').scrollIntoView({behavior:
+'smooth'}); showServices();">View Services</button>
+<button class="btn-secondary" onclick="openModal()">Get
+Started</button>
+</div>
+</section>
+<div class="services-header">
+<h2>Services</h2>
+
+</div>
+<div id="servicesSection" style="display: none;">
+<h2 class="services-title">Services</h2>
+<div class="services-grid">
+<div class="service-card">
+<h3>🚀 Web Development</h3>
+<p>Custom websites and web applications built with modern
+technologies. From responsive designs to full-stack solutions, we deliver
+exceptional digital experiences.</p>
+</div>
+<div class="service-card">
+<h3>📈 SEO</h3>
+<p>Search Engine Optimization services to boost your
+online visibility. We help your website rank higher and reach your target
+audience effectively.</p>
+</div>
+<div class="service-card">
+<h3>🎨 UI/UX Design</h3>
+<p>Beautiful, intuitive interfaces that users love. We
+create engaging designs that enhance user experience and drive
+conversions.</p>
+</div>
+<div class="service-card">
+<h3>⚡ Performance Optimization</h3>
+<p>Lightning-fast websites that keep users engaged. We
+optimize every aspect of your site for speed and efficiency.</p>
+</div>
+</div>
+<div style="text-align: center; margin-top: 2rem;">
+<button class="btn btn-order"
+onclick="openModal()">Order</button>
+</div>
+</div>
+</main>
+<!-- Order Modal -->
+<div id="orderModal" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal()">&times;</span>
+<h2>Order Form</h2>
+<form
+  id="orderForm"
+  action="https://docs.google.com/forms/d/e/1FAIpQLSfCS2ANabkNVjeHiZ_NGJH_eX675ImCxdONZu8PhpSXEedl4Q/formResponse"
+  method="POST"
+  target="hidden_iframe"
+>
+
+  <div class="form-group">
+    <label>Name</label>
+    <input type="text"
+           id="name"
+           name="entry.1945461545"
+           placeholder="Enter your name"
+           required>
+  </div>
+
+  <div class="form-group">
+    <label>Phone Number</label>
+    <input type="tel"
+           id="phone"
+           name="entry.524776922"
+           placeholder="Enter phone number"
+           pattern="[0-9]+"
+           required>
+  </div>
+
+  <div class="form-group">
+    <label>Email</label>
+    <input type="email"
+           id="email"
+           name="entry.1308040461"
+           placeholder="Enter your email"
+           required>
+  </div>
+
+  <div class="form-group">
+    <label>Service</label>
+    <select name="entry.505953129" required>
+      <option value="">Select Service</option>
+      <option value="Website">Website Development</option>
+      <option value="App">Mobile App Development</option>
+      <option value="Design">UI / Graphic Design</option>
+    </select>
+  </div>
+
+  <button type="submit" class="btn btn-submit">Submit</button>
+</form>
+</div>
+</div>
+<!-- Success Popup -->
+<div id="successPopup" class="success-popup">
+<div class="checkmark">✓</div>
+<h3>Submit Success!</h3>
+<p>Your order has been submitted successfully.</p>
+</div>
+<script>
+function showServices() {
+const servicesSection =
+document.getElementById('servicesSection');
+if (servicesSection.style.display === 'none') {
+servicesSection.style.display = 'block';
+servicesSection.style.animation = 'fadeIn 0.5s';
+} else {
+servicesSection.style.display = 'none';
+}
+}
+function openModal() {
+document.getElementById('orderModal').style.display = 'block';
+}
+function closeModal() {
+document.getElementById('orderModal').style.display = 'none';
+}
+window.onclick = function(event) {
+const modal = document.getElementById('orderModal');
+if (event.target === modal) {
+closeModal();
+}
+}
+// Store data in memory
+let submittedData = null;
+document.getElementById('orderForm').addEventListener('submit',
+function(e) {
+e.preventDefault();
+const name = document.getElementById('name').value;
+const phone = document.getElementById('phone').value;
+const email = document.getElementById('email').value;
+// Validate phone number contains only numbers
+if (!/^\d+$/.test(phone)) {
+alert('Phone number should contain only numbers!');
+return;
+}
+// Store data in memory
+submittedData = {
+name: name,
+phone: phone,
+email: email,
+timestamp: new Date().toISOString()
+};
+closeModal();
+// Show success popup
+const successPopup = document.getElementById('successPopup');
+successPopup.style.display = 'block';
+// Hide success popup after 3 seconds
+setTimeout(() => {
+successPopup.style.display = 'none';
+}, 3000);
+// Reset form
+document.getElementById('orderForm').reset();
+});
+</script>
+
+
+</body>
+</html>
